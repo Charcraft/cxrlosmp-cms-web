@@ -5,7 +5,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import type { CanvasBlock } from '../api/types';
 import { play, prefersReducedMotion } from '../shared/sound';
 
-export const AVATAR = asset('img/avatar.webp');
+export const AVATAR = asset('img/icono-chat.webp');
 const AVATAR_TONES = ['#f2e852', '#ff6b9d', '#00b4ff'];
 
 interface Props {

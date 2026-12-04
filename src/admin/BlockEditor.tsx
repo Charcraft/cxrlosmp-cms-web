@@ -15,7 +15,7 @@ export const BLOCK_LABEL: Record<BlockType, string> = {
 
 export const BLOCK_HELP: Record<BlockType, string> = {
   HEADING: 'Burbuja blanca a la derecha. Úsala para abrir un tema.',
-  PARAGRAPH: 'Burbuja negra con tu avatar.',
+  PARAGRAPH: 'Burbuja negra con tu icono.',
   QUOTE: 'Burbuja dorada para una idea importante.',
   CODE: 'Fragmento de código con su lenguaje.',
   IMAGE: 'Imagen con texto alternativo obligatorio.',
