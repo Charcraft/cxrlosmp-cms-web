@@ -11,6 +11,8 @@ Ambos usan el **mismo renderizador** (`src/render/`), así la vista previa del e
 
 API: repositorio `cxrlosmp-cms-api`.
 
+**En línea:** [blog](https://cxrlosmpserver.tail499242.ts.net:10000/cms/blog/) · [consola](https://cxrlosmpserver.tail499242.ts.net:10000/cms/) · [API](https://cxrlosmpserver.tail499242.ts.net:10000/cms/docs) · [mockups en Figma](https://www.figma.com/design/wHinyRXo7rkz91wD7dU4Oa/CMS-CXRLOSMP---Mockups)
+
 ## Correr en local
 
 ```bash
@@ -72,3 +74,12 @@ El editor sigue MVVM: `viewmodels/useDocumentEditor.ts` tiene el estado, la vali
 ## Despliegue
 
 `vercel.json` redirige las rutas de la consola a `index.html` y deja `/blog/` como sitio aparte. Configura `VITE_API_URL` con la URL pública de la API y usa `npm run build:blog` como comando de compilación.
+
+### Servidor propio
+
+El sitio en línea corre con Docker Compose (`deploy/docker-compose.yml` del repositorio de la API). Este repositorio aporta:
+
+- `Dockerfile` y `deploy/builder.mjs`: compilan el sitio al arrancar y cada vez que la API avisa una publicación. Si una compilación falla, sigue en línea la anterior.
+- `deploy/nginx.conf`: sirve la consola y el blog en `/cms/`, pasa la API por el mismo origen y limita los intentos de inicio de sesión.
+
+`VITE_BASE` define la ruta base (`/cms/`) y `VITE_API_URL` acepta una ruta del mismo sitio (`/cms`).
