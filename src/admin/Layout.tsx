@@ -44,6 +44,9 @@ export function Layout() {
     document.querySelector('.side-link.active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   }, [pathname]);
 
+  // Marca este navegador como tuyo: el blog no cuenta tus propias visitas.
+  useEffect(() => localStorage.setItem('cms.owner', '1'), []);
+
   const logout = () => {
     play('back');
     session.clear();
