@@ -1,10 +1,11 @@
 // Renderizador del blog estilo SNS de Persona 5 Royal.
 // Lo usan el blog publicado y la vista previa del CMS, así lo que ves al editar es lo que se publica.
+import { asset } from '../shared/base';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import type { CanvasBlock } from '../api/types';
 import { play, prefersReducedMotion } from '../shared/sound';
 
-export const AVATAR = '/img/avatar.webp';
+export const AVATAR = asset('img/avatar.webp');
 const AVATAR_TONES = ['#f2e852', '#ff6b9d', '#00b4ff'];
 
 interface Props {

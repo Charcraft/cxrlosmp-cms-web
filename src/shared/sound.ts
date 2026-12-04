@@ -1,3 +1,4 @@
+import { asset } from './base';
 // Sonidos de interfaz. Reutiliza hover.wav y click.wav de la landing y sintetiza
 // los del chat (mensaje, escribiendo, abrir) con Web Audio para no cargar archivos extra.
 type Sample = 'hover' | 'click';
@@ -15,7 +16,7 @@ function context(): AudioContext | null {
   if (!Ctor) return null;
   ctx = new Ctor();
   for (const name of ['hover', 'click'] as Sample[]) {
-    fetch(`/audio/${name}.wav`)
+    fetch(asset(`audio/${name}.wav`))
       .then((r) => r.arrayBuffer())
       .then((b) => ctx!.decodeAudioData(b))
       .then((buf) => buffers.set(name, buf))

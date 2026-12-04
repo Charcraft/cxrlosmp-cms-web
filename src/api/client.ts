@@ -5,7 +5,9 @@ import type {
   ProjectInput, Template,
 } from './types';
 
-export const API_URL = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || 'http://localhost:8000';
+// VITE_API_URL puede ser una URL completa o una ruta del mismo sitio ('/cms').
+const configured = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || 'http://localhost:8000';
+export const API_URL = configured.startsWith('/') ? location.origin + configured : configured;
 const TOKEN_KEY = 'cms.token';
 
 export class ApiError extends Error {

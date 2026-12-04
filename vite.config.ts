@@ -22,6 +22,7 @@ const consoleFallback = (): Plugin => {
 // Dos sitios en un mismo proyecto: la consola del CMS (/) y el blog (/blog/).
 // Comparten el renderizador, así la vista previa del CMS es idéntica a lo publicado.
 export default defineConfig({
+  base: process.env.VITE_BASE || '/',
   plugins: [react(), consoleFallback()],
   appType: 'mpa',
   build: {

@@ -1,4 +1,5 @@
 // Estructura de la consola: barra lateral estilo menú de Persona y sesión obligatoria.
+import { asset } from '../shared/base';
 import { useEffect, useState } from 'react';
 import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { session } from '../api/client';
@@ -23,7 +24,7 @@ const NAV = [
   { to: '/plantillas', label: 'Plantillas', hint: 'Reglas por tipo', end: false },
 ];
 
-const BLOG_URL = (import.meta.env.VITE_BLOG_URL as string | undefined) || '/blog/';
+const BLOG_URL = (import.meta.env.VITE_BLOG_URL as string | undefined) || asset('blog/');
 const LANDING_URL = 'https://cxrlosmp-landing.vercel.app';
 
 export function Layout() {

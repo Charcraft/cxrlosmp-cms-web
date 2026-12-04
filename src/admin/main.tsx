@@ -1,3 +1,4 @@
+import { BASE } from '../shared/base';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, createRoutesFromElements, Navigate, Route, RouterProvider } from 'react-router-dom';
@@ -37,6 +38,7 @@ const router = createBrowserRouter(
       <Route path="*" element={<Navigate to="/" replace />} />
     </>,
   ),
+  { basename: BASE.replace(/\/$/, '') || '/' },
 );
 
 createRoot(document.getElementById('root')!).render(

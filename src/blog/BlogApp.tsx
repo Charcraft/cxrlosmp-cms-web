@@ -1,5 +1,6 @@
 // Blog personal: lista de conversaciones y cada entrada como chat del SNS de Persona 5 Royal.
 // Lee /content/snapshot.json, que genera el pipeline estático (npm run sync) desde la API.
+import { asset } from '../shared/base';
 import { useEffect, useMemo, useState } from 'react';
 import type { PublishedDocument, Snapshot } from '../api/types';
 import { Avatar, P5Date, SnsLogo, SnsThread } from '../render/SnsThread';
@@ -11,7 +12,7 @@ function useSnapshot() {
   const [data, setData] = useState<Snapshot | null>(null);
   const [error, setError] = useState(false);
   useEffect(() => {
-    fetch('/content/snapshot.json', { cache: 'no-store' })
+    fetch(asset('content/snapshot.json'), { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setData)
       .catch(() => setError(true));
@@ -89,7 +90,7 @@ function TopBar() {
   }, []);
   return (
     <header className="blog-top">
-      <a className="blog-brand" href="/blog/" onMouseEnter={() => play('hover')}>
+      <a className="blog-brand" href={asset('blog/')} onMouseEnter={() => play('hover')}>
         <span className="blog-brand-c">C</span> CXRLOSMP <em>bitácora</em>
       </a>
       <button type="button" className="blog-sound" onClick={() => soundState.toggle()} aria-pressed={!muted}>
