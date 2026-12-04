@@ -21,6 +21,7 @@ export function LoginPage() {
     try {
       const { access_token } = await api.login(email, password);
       session.set(access_token);
+      localStorage.setItem('cms.owner', '1'); // el blog no cuenta tus propias visitas
       play('success');
       navigate((location.state as { from?: string } | null)?.from ?? '/', { replace: true });
     } catch (err) {

@@ -1,8 +1,9 @@
 // Cliente HTTP de la consola. Guarda el JWT en sessionStorage (se borra al cerrar la pestaña)
 // y manda Idempotency-Key en las mutaciones de estado, como pide el contrato.
 import type {
-  CanvasBlock, Dashboard, DocumentFull, DocumentSummary, LatestReview, MetadataValues, Metrics, Project,
-  ProjectInput, Template,
+  ActivityItem, AgentEvent, AgentStatus, BusinessStats, CanvasBlock, ChatMessage, Dashboard, DocumentFull, DocumentSummary,
+  LatestReview, McpToken, MetadataValues, Metrics, Movement, Project, ProjectInput, RepoStats, Scope, SiteStatus, Task, Template,
+  TrafficStats,
 } from './types';
 
 // VITE_API_URL puede ser una URL completa o una ruta del mismo sitio ('/cms').
@@ -89,6 +90,59 @@ export const api = {
   createProject: (body: ProjectInput) => request<Project>('/api/v1/projects', { method: 'POST', body: json(body) }),
   updateProject: (id: string, body: ProjectInput) => request<Project>(`/api/v1/projects/${id}`, { method: 'PUT', body: json(body) }),
   deleteProject: (id: string) => request(`/api/v1/projects/${id}`, { method: 'DELETE' }),
+
+  business: (days: number, projectId: string) =>
+    request<BusinessStats>(`/api/v1/insights/business?${new URLSearchParams({ days: String(days), ...(projectId && { project_id: projectId }) })}`),
+  traffic: (days: number, site: string) =>
+    request<TrafficStats>(`/api/v1/insights/traffic?${new URLSearchParams({ days: String(days), ...(site && { site }) })}`),
+  sites: () => request<{ sitios: SiteStatus[]; repositorios: RepoStats[] }>('/api/v1/insights/sites'),
+  checkSites: () => request('/api/v1/insights/sites/check', { method: 'POST' }),
+  movements: (projectId: string) => request<Movement[]>(`/api/v1/movements${projectId ? `?project_id=${projectId}` : ''}`),
+  createMovement: (body: Pick<Movement, 'project_id' | 'kind' | 'amount' | 'day' | 'concept'>) =>
+    request<Movement>('/api/v1/movements', { method: 'POST', body: json(body) }),
+  deleteMovement: (id: string) => request(`/api/v1/movements/${id}`, { method: 'DELETE' }),
+
+  tasks: (done: boolean) => request<Task[]>(`/api/v1/tasks?done=${done}`),
+  createTask: (body: { title: string; project_id: string | null; due: string | null }) =>
+    request<Task>('/api/v1/tasks', { method: 'POST', body: json(body) }),
+  setTaskDone: (id: string, done: boolean) => request<Task>(`/api/v1/tasks/${id}`, { method: 'PATCH', body: json({ done }) }),
+  deleteTask: (id: string) => request(`/api/v1/tasks/${id}`, { method: 'DELETE' }),
+
+  agent: () => request<AgentStatus>('/api/v1/agent'),
+  warmAgent: () => request('/api/v1/agent/warm', { method: 'POST' }),
+  tokens: () => request<McpToken[]>('/api/v1/tokens'),
+  createToken: (name: string, scope: Scope) => request<McpToken>('/api/v1/tokens', { method: 'POST', body: json({ name, scope }) }),
+  revokeToken: (id: string) => request(`/api/v1/tokens/${id}`, { method: 'DELETE' }),
+  activity: () => request<ActivityItem[]>('/api/v1/activity'),
+  mcpUrl: `${API_URL}/mcp`,
+
+  exportAll: () => request<Record<string, unknown>>('/api/v1/export'),
+
+  /** Conversación con el agente: la respuesta llega como un evento JSON por línea. */
+  async chat(messages: ChatMessage[], decisions: Record<string, boolean>, onEvent: (e: AgentEvent) => void, signal: AbortSignal) {
+    const res = await fetch(`${API_URL}/api/v1/agent/chat`, {
+      method: 'POST', signal, body: json({ messages, decisions }),
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.token}` },
+    });
+    if (res.status === 401) {
+      session.clear();
+      window.dispatchEvent(new Event('cms:logout'));
+    }
+    if (!res.ok || !res.body) {
+      const data = await res.json().catch(() => ({}));
+      throw new ApiError(res.status, typeof data.detail === 'string' ? data.detail : 'El agente no respondió.');
+    }
+    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = '';
+    for (;;) {
+      const { value, done } = await reader.read();
+      buffer += value ?? '';
+      const lines = buffer.split('\n');
+      buffer = lines.pop() ?? '';
+      for (const line of lines) if (line.trim()) onEvent(JSON.parse(line) as AgentEvent);
+      if (done) return;
+    }
+  },
 
   livePreviewUrl: (id: string) =>
     `${API_URL.replace(/^http/, 'ws')}/api/v1/documents/${id}/live-preview?token=${encodeURIComponent(session.token ?? '')}`,

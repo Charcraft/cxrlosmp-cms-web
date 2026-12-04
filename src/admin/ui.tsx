@@ -68,6 +68,8 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
 export const fmtDate = (iso?: string | null) =>
   iso ? new Date(iso).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
 
+export const fmtSeconds = (s: number | null) => (s === null ? 'Sin dato' : s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`);
+
 /* ---------- avisos ---------- */
 interface Toast { id: number; kind: 'ok' | 'error'; text: string }
 const ToastCtx = createContext<(kind: Toast['kind'], text: string) => void>(() => undefined);

@@ -307,6 +307,7 @@ input:disabled, textarea:disabled, select:disabled { opacity: 0.6; }
   .side-link { padding: 8px 14px; white-space: nowrap; }
   .side-link-hint, .side-sites { display: none; }
   .side-foot { margin: 0 0 0 auto; padding: 0; }
+  .side-foot button { white-space: nowrap; }
   .quick { grid-template-columns: 1fr; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid2, .bfield-row { grid-template-columns: 1fr; }

@@ -2,9 +2,12 @@ import { Link } from 'react-router-dom';
 import { api } from '../../api/client';
 import { TYPE_LABEL } from '../../api/types';
 import { play } from '../../shared/sound';
-import { ErrorBox, fmtDate, Loading, PageHead, StatusBadge, useLoad } from '../ui';
+import { Button, ErrorBox, fmtDate, Loading, PageHead, StatusBadge, useLoad, useToast } from '../ui';
+
+const ICON = { error: '▲', aviso: '●', info: '○' };
 
 export function DashboardPage() {
+  const toast = useToast();
   const { data, error, loading, reload } = useLoad(() => api.dashboard());
   const landing = useLoad(() => api.documents({ content_type: 'LANDING_PAGE' }));
 
@@ -21,9 +24,30 @@ export function DashboardPage() {
     { label: 'Proyectos desplegados', value: p.DESPLEGADO ?? 0, tone: 'blue' },
   ];
 
+  const download = async () => {
+    try {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(await api.exportAll(), null, 2)], { type: 'application/json' }));
+      Object.assign(document.createElement('a'), { href: url, download: `cms-cxrlosmp-${new Date().toLocaleDateString('en-CA')}.json` }).click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (e) {
+      toast('error', (e as Error).message);
+    }
+  };
+
   return (
     <>
-      <PageHead kicker="Bienvenido de vuelta" title="Panel" />
+      <PageHead kicker="Bienvenido de vuelta" title="Panel">
+        <Button onClick={() => void download()} title="Contenido, proyectos, movimientos y tareas en un archivo JSON">Descargar respaldo</Button>
+      </PageHead>
+      {data.attention.length > 0 && (
+        <ul className="attention" aria-label="Necesita tu atención">
+          {data.attention.map((a) => (
+            <li key={a.texto} className={`is-${a.nivel}`}>
+              <Link to={a.ruta} onMouseEnter={() => play('hover')}><i aria-hidden="true">{ICON[a.nivel]}</i>{a.texto}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
       <section className="stats" aria-label="Resumen">
         {stats.map((st, i) => (
           <article key={st.label} className={`stat stat--${st.tone}`} style={{ animationDelay: `${i * 60}ms` }}>

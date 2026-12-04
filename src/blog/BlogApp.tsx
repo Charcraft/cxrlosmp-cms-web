@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { PublishedDocument, Snapshot } from '../api/types';
 import { Avatar, P5Date, SnsLogo, SnsThread } from '../render/SnsThread';
 import { play, soundState } from '../shared/sound';
+import { trackView } from './track';
 
 const TONES = ['#f2e852', '#ff6b9d', '#00b4ff'];
 
@@ -56,6 +57,10 @@ export function BlogApp() {
   useEffect(() => {
     document.title = current ? `${current.title} · Bitácora CXRLOSMP` : 'CXRLOSMP · Bitácora';
   }, [current]);
+
+  // Mide la portada o la entrada abierta, solo cuando ya se sabe que existe.
+  const view = !data ? null : current ? current.slug : slug ? null : 'inicio';
+  useEffect(() => (view ? trackView(view) : undefined), [view]);
 
   return (
     <div className="blog">

@@ -21,6 +21,9 @@ const NAV = [
   { to: '/', label: 'Panel', hint: 'Resumen', end: true },
   { to: '/documentos', label: 'Contenido', hint: 'Blog y landing', end: false },
   { to: '/proyectos', label: 'Negocios y proyectos', hint: 'Lo que despliegas', end: false },
+  { to: '/estadisticas', label: 'Estadísticas', hint: 'Dinero, visitas y sitios', end: false },
+  { to: '/tareas', label: 'Tareas', hint: 'Pendientes', end: false },
+  { to: '/agente', label: 'Agente y MCP', hint: 'Pídelo en una frase', end: false },
   { to: '/plantillas', label: 'Plantillas', hint: 'Reglas por tipo', end: false },
 ];
 
@@ -29,11 +32,17 @@ const LANDING_URL = 'https://cxrlosmp-landing.vercel.app';
 
 export function Layout() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [muted, setMuted] = useState(soundState.muted);
   useEffect(() => {
     const off = soundState.subscribe(setMuted);
     return () => void off();
   }, []);
+
+  // En el teléfono el menú es una fila que se desliza: deja a la vista la sección actual.
+  useEffect(() => {
+    document.querySelector('.side-link.active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [pathname]);
 
   const logout = () => {
     play('back');

@@ -7,6 +7,7 @@ import '../render/sns.css';
 import '../render/landing.css';
 import '../blog/blog.css';
 import './admin.css';
+import './insights.css';
 import { Layout, RequireSession } from './Layout';
 import { ToastProvider } from './ui';
 import { LoginPage } from './pages/LoginPage';
@@ -17,6 +18,9 @@ import { DocumentPreviewPage } from './pages/DocumentPreviewPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectFormPage } from './pages/ProjectFormPage';
 import { TemplatesPage } from './pages/TemplatesPage';
+import { StatsPage } from './pages/StatsPage';
+import { TasksPage } from './pages/TasksPage';
+import { AgentPage } from './pages/AgentPage';
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -32,6 +36,13 @@ const router = createBrowserRouter(
           <Route path="/proyectos" element={<ProjectsPage />} />
           <Route path="/proyectos/nuevo" element={<ProjectFormPage />} />
           <Route path="/proyectos/:id" element={<ProjectFormPage />} />
+          <Route path="/estadisticas" element={<StatsPage view="negocio" />} />
+          <Route path="/estadisticas/visitas" element={<StatsPage view="visitas" />} />
+          <Route path="/estadisticas/sitios" element={<StatsPage view="sitios" />} />
+          <Route path="/tareas" element={<TasksPage />} />
+          <Route path="/agente" element={<AgentPage view="conversar" />} />
+          <Route path="/agente/mcp" element={<AgentPage view="mcp" />} />
+          <Route path="/agente/bitacora" element={<AgentPage view="bitacora" />} />
           <Route path="/plantillas" element={<TemplatesPage />} />
         </Route>
       </Route>

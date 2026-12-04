@@ -7,12 +7,11 @@ import { TYPE_LABEL } from '../../api/types';
 import { DocumentRender } from '../../render/DocumentRender';
 import { play } from '../../shared/sound';
 import { BLOCK_LABEL, BlockEditor } from '../BlockEditor';
-import { Button, Confirm, ErrorBox, Field, fmtDate, Loading, PageHead, StatusBadge, useToast } from '../ui';
+import { Button, Confirm, ErrorBox, Field, fmtDate, fmtSeconds, Loading, PageHead, StatusBadge, useToast } from '../ui';
 import { useDocumentEditor } from '../viewmodels/useDocumentEditor';
 
 const META_LABEL: Record<string, { label: string; hint?: string }> = {
   excerpt: { label: 'Resumen', hint: 'Se ve en la lista de conversaciones del blog.' },
-  reading_time: { label: 'Minutos de lectura' },
   canonical_tag: { label: 'Etiqueta principal', hint: 'Una palabra, ej. android, api, diseño.' },
   hero_kicker: { label: 'Frase superior' },
   hero_title: { label: 'Título principal' },
@@ -153,16 +152,18 @@ export function DocumentEditorPage() {
 
       {vm.metrics && (
         <section className="metrics" aria-label="Métricas">
-          {[
-            ['Vistas', vm.metrics.views_total],
-            ['Visitantes', vm.metrics.unique_visitors],
-            ['Lectura media', `${Math.round(vm.metrics.avg_dwell_time_sec / 60)} min`],
-            ['Rebote', `${(vm.metrics.bounce_rate_bp / 100).toFixed(1)}%`],
-            ['Conversión', `${(vm.metrics.conversion_rate_bp / 100).toFixed(1)}%`],
-            ['Etapa', vm.metrics.post_lifecycle_stage],
-          ].map(([k, v]) => (
-            <div key={k as string}><span>{k}</span><b>{v}</b></div>
-          ))}
+          {vm.metrics.views_total === 0 ? (
+            <p className="muted">Todavía no hay visitas medidas en esta entrada.</p>
+          ) : (
+            [
+              ['Visitas', vm.metrics.views_total],
+              ['Visitantes diarios', vm.metrics.unique_visitors],
+              ['Tiempo de lectura', fmtSeconds(vm.metrics.median_dwell_time_sec)],
+              ['Origen principal', vm.metrics.top_sources[0]?.source ?? '—'],
+            ].map(([k, v]) => (
+              <div key={k as string}><span>{k}</span><b>{v}</b></div>
+            ))
+          )}
         </section>
       )}
 

@@ -38,7 +38,10 @@ Necesita la API corriendo en `http://localhost:8000`. Acceso local: `admin@cxrlo
 | Inicio de sesión | JWT de administrador; la sesión vive en `sessionStorage` |
 | Panel | Publicados, borradores, entradas, proyectos desplegados, accesos rápidos y cambios recientes |
 | Contenido | Lista con pestañas (Blog, Landing, Currículum), filtro por estado y búsqueda |
-| Crear / editar documento | Vista **separada** con formulario a la izquierda y **vista previa en vivo** a la derecha (WebSocket `live-preview`, con reconexión). Bloques que se agregan, ordenan y quitan; validación del contrato de metadatos antes de publicar; ciclo Borrador → Revisión → Publicado → Archivado; observaciones del agente; métricas de lo publicado; aviso de cambios sin guardar; `Ctrl + S` |
+| Crear / editar documento | Vista **separada** con formulario a la izquierda y **vista previa en vivo** a la derecha (WebSocket `live-preview`, con reconexión). Bloques que se agregan, ordenan y quitan; validación del contrato de metadatos antes de publicar; ciclo Borrador → Revisión → Publicado → Archivado; observaciones del agente; visitas medidas de lo publicado; aviso de cambios sin guardar; `Ctrl + S` |
+| Estadísticas | Dinero, visitas, sitios y código, con periodo y filtro por negocio. Solo datos registrados o medidos; cada gráfica tiene su tabla. |
+| Tareas | Pendientes con fecha y negocio. |
+| Agente y MCP | Conversación con aprobación de cambios, llaves para clientes MCP y bitácora. |
 | Vista previa completa | El documento a pantalla completa; en el blog se puede reproducir como chat |
 | Negocios y proyectos | Tarjetas filtrables y una vista separada para crear/editar (estado, enlaces, stack, mostrar en la landing) |
 | Plantillas | Reglas de cada tipo de contenido (contrato de metadatos y si lo publicado se puede editar) |

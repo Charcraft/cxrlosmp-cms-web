@@ -84,7 +84,12 @@ export function useDocumentEditor(id: string | undefined, initialType: ContentTy
   }, [load]);
 
   const template = templates.find((t) => t.template_id === templateId);
-  const contract: ContractField[] = (doc?.status === 'PUBLICADO' ? doc.frozen_template?.metadata_contract : null) ?? template?.metadata_contract ?? [];
+  // El tiempo de lectura lo calcula la API con las palabras del texto: no se captura a mano.
+  const contract: ContractField[] = useMemo(
+    () => ((doc?.status === 'PUBLICADO' ? doc.frozen_template?.metadata_contract : null) ?? template?.metadata_contract ?? [])
+      .filter((r) => r.field_key !== 'reading_time'),
+    [doc, template],
+  );
   const status = doc?.status ?? 'BORRADOR';
   const readOnly = status === 'ARCHIVADO' || (status === 'PUBLICADO' && !doc?.frozen_template?.allow_published_edit);
 
