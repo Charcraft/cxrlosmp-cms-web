@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/blog", "destination": "/blog/index.html" },
+    { "source": "/((?!blog/|assets/|img/|fonts/|audio/|content/).*)", "destination": "/index.html" }
+  ]
+}

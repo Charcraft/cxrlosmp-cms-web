@@ -1,0 +1,435 @@
+/* ============ SNS de Persona 5 Royal ============
+   Teléfono blanco inclinado, pantalla roja, burbujas negras dentadas con borde blanco,
+   respuestas blancas a la derecha, avatares en marcos con color y líneas negras que unen los mensajes. */
+
+.sns-phone {
+  --tilt: -2.2deg;
+  position: relative;
+  width: min(100%, 620px);
+  margin: 0 auto;
+  padding: 18px 16px 22px;
+  background: #fff;
+  clip-path: polygon(3% 0, 100% 1.2%, 97.5% 100%, 0 98.6%);
+  transform: rotate(var(--tilt));
+  filter: drop-shadow(10px 14px 0 rgba(0, 0, 0, 0.55));
+}
+
+.sns-screen {
+  position: relative;
+  min-height: 70vh;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.08) 0 2px, transparent 3px) 0 0 / 22px 22px,
+    linear-gradient(170deg, #e01b1b 0%, #c01313 55%, #a50e0e 100%);
+  clip-path: polygon(0 0, 100% 0.6%, 100% 100%, 1% 99.4%);
+  padding: 72px 18px 40px;
+  overflow: hidden;
+  transform: rotate(calc(var(--tilt) * -1));
+}
+
+.sns-screen::before {
+  /* manchas de tinta como en el juego */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 92% 30%, #fff 0 3px, transparent 4px),
+    radial-gradient(circle at 6% 64%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 80%, #0d0d0d 0 5px, transparent 6px);
+  pointer-events: none;
+}
+
+.sns-screen-head {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+}
+
+/* Logo "SNS" recortado */
+.sns-logo {
+  display: inline-flex;
+  transform: rotate(-6deg);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 700;
+  line-height: 1;
+}
+.sns-logo b {
+  display: inline-block;
+  background: #0d0d0d;
+  color: #fff;
+  font-size: 30px;
+  padding: 4px 6px 6px;
+  margin-right: -3px;
+  border: 3px solid #fff;
+  transform: skewX(-8deg) rotate(var(--r, 0deg));
+}
+.sns-logo b:nth-child(1) { --r: -4deg; background: var(--p5-red); }
+.sns-logo b:nth-child(2) { --r: 5deg; }
+.sns-logo b:nth-child(3) { --r: -3deg; background: var(--p5-red); }
+.sns-logo.is-small b { font-size: 18px; padding: 2px 4px 4px; border-width: 2px; }
+
+/* ---------- hilo ---------- */
+.sns-thread {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 12px;
+}
+.sns-thread.is-play {
+  cursor: pointer;
+}
+
+.sns-msg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  z-index: 1;
+}
+.sns-msg.is-reply {
+  justify-content: flex-end;
+  padding-left: 18%;
+}
+
+.sns-msg.pop {
+  animation: sns-pop 0.42s var(--ease-snap) both;
+}
+.sns-msg.pop.is-reply {
+  animation-name: sns-pop-right;
+}
+@keyframes sns-pop {
+  0% { opacity: 0; transform: translateX(-46px) scale(0.6) rotate(-6deg); }
+  70% { opacity: 1; transform: translateX(6px) scale(1.04) rotate(1deg); }
+  100% { transform: none; }
+}
+@keyframes sns-pop-right {
+  0% { opacity: 0; transform: translateX(46px) scale(0.6) rotate(6deg); }
+  70% { opacity: 1; transform: translateX(-6px) scale(1.04) rotate(-1deg); }
+  100% { transform: none; }
+}
+
+/* líneas negras gruesas que unen los mensajes */
+.sns-link {
+  display: block;
+  height: 14px;
+  width: 62%;
+  margin: -6px 0 -6px 34px;
+  background: #0d0d0d;
+  clip-path: polygon(0 40%, 100% 0, 100% 46%, 0 100%);
+  animation: sns-link-in 0.35s var(--ease-out) both;
+}
+.sns-link.tilt-b {
+  margin-left: 22%;
+  clip-path: polygon(0 0, 100% 40%, 100% 100%, 0 46%);
+}
+.is-static .sns-link { animation: none; }
+@keyframes sns-link-in {
+  from { transform: scaleX(0); transform-origin: left; }
+  to { transform: scaleX(1); transform-origin: left; }
+}
+
+/* avatar en marco inclinado con color de fondo */
+.sns-avatar {
+  position: relative;
+  flex: none;
+  width: 74px;
+  height: 64px;
+  margin-right: 6px;
+  transform: rotate(-7deg);
+}
+.sns-avatar::before {
+  content: '';
+  position: absolute;
+  inset: -6px -10px -4px -8px;
+  background: #0d0d0d;
+  clip-path: polygon(6% 0, 100% 8%, 92% 100%, 0 88%);
+}
+.sns-avatar::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 -2px;
+  background: var(--tone, #f2e852);
+  clip-path: polygon(0 0, 46% 0, 22% 100%, 0 100%);
+}
+.sns-avatar img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  border: 3px solid #fff;
+  filter: contrast(1.1);
+  clip-path: polygon(4% 0, 100% 6%, 96% 100%, 0 94%);
+}
+.sns-avatar--lg { width: 96px; height: 84px; }
+
+/* burbuja negra dentada con borde blanco */
+.sns-bubble {
+  --edge: #fff;
+  --fill: #0d0d0d;
+  --shape: polygon(0 10%, 97% 0, 100% 88%, 3% 100%);
+  position: relative;
+  max-width: min(440px, 78%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16.5px;
+  line-height: 1.55;
+  /* el contorno se dibuja en el contenedor para que el recorte del interior no lo borre */
+  filter: drop-shadow(3px 0 0 var(--edge)) drop-shadow(-3px 0 0 var(--edge)) drop-shadow(0 3px 0 var(--edge))
+    drop-shadow(0 -3px 0 var(--edge));
+  word-break: break-word;
+}
+.sns-bubble-in {
+  padding: 12px 22px 14px 24px;
+  background: var(--fill);
+  clip-path: var(--shape);
+}
+.sns-msg:not(.is-reply) .sns-bubble::before {
+  /* cola en zigzag hacia el avatar */
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 38%;
+  width: 22px;
+  height: 22px;
+  background: var(--fill);
+  clip-path: polygon(100% 0, 30% 30%, 60% 48%, 0 78%, 100% 100%);
+}
+.sns-bubble p,
+.sns-bubble blockquote,
+.sns-bubble ul {
+  margin: 0;
+}
+.sns-name {
+  display: inline-block;
+  margin: -2px 0 4px;
+  padding: 0 8px;
+  background: #fff;
+  color: #0d0d0d;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: skewX(-12deg);
+}
+
+/* respuesta blanca a la derecha (encabezados = temas) */
+.is-reply .sns-bubble {
+  --fill: #fff;
+  --edge: #0d0d0d;
+  color: #0d0d0d;
+  --shape: polygon(2% 0, 100% 12%, 96% 100%, 0 86%);
+}
+.is-reply .sns-bubble-in { padding-right: 34px; }
+.is-reply .sns-bubble::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 30%;
+  width: 22px;
+  height: 26px;
+  background: #0d0d0d;
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 30% 50%);
+}
+.sns-heading {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+/* cita: estallido dorado */
+.type-quote .sns-bubble {
+  --fill: var(--p5-gold);
+  --edge: #0d0d0d;
+  color: #0d0d0d;
+  font-size: 18px;
+  --shape: polygon(0 0, 100% 8%, 97% 100%, 4% 90%);
+}
+.type-quote .sns-bubble::before { background: var(--p5-gold) !important; }
+.sns-bang {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 7px;
+  background: #0d0d0d;
+  color: var(--p5-gold);
+  transform: rotate(-12deg);
+}
+
+/* código */
+.sns-code {
+  margin: 2px 0;
+}
+.sns-code figcaption {
+  display: inline-block;
+  padding: 0 8px;
+  margin-bottom: 6px;
+  background: var(--p5-red);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.sns-code pre {
+  margin: 0;
+  padding: 10px 12px;
+  background: #1b1b1b;
+  border-left: 4px solid var(--p5-gold);
+  overflow-x: auto;
+}
+.sns-code code {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #f8f2b0;
+  white-space: pre;
+}
+
+/* imagen tipo foto pegada */
+.type-image .sns-bubble {
+  --fill: #fff;
+  color: #0d0d0d;
+}
+.type-image .sns-bubble-in { padding: 10px 10px 8px; }
+.type-image .sns-bubble::before { background: #fff !important; }
+.sns-image {
+  margin: 0;
+}
+.sns-image img {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  border: 3px solid #0d0d0d;
+}
+.sns-image figcaption {
+  font-size: 13px;
+  padding-top: 6px;
+}
+
+/* lista */
+.sns-list-title {
+  display: block;
+  color: var(--p5-gold);
+  margin-bottom: 2px;
+}
+.sns-list {
+  list-style: none;
+  padding: 0;
+}
+.sns-list li {
+  position: relative;
+  padding-left: 22px;
+}
+.sns-list li::before {
+  content: '★';
+  position: absolute;
+  left: 0;
+  color: var(--p5-red);
+}
+
+/* escribiendo… */
+.sns-bubble--dots .sns-bubble-in {
+  display: flex;
+  gap: 7px;
+  padding: 16px 26px;
+}
+.sns-bubble--dots i {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 50%;
+  animation: sns-dot 0.9s infinite ease-in-out;
+}
+.is-reply .sns-bubble--dots i { background: #0d0d0d; }
+.sns-bubble--dots i:nth-child(2) { animation-delay: 0.15s; }
+.sns-bubble--dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes sns-dot {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* botón siguiente estilo "○ 次へ" */
+.sns-next {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 8px 18px;
+  border: 3px solid #fff;
+  background: #0d0d0d;
+  color: #fff;
+  font: 700 14px var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: skewX(-10deg);
+  transition: transform 0.2s var(--ease-snap), background 0.2s;
+}
+.sns-next:hover,
+.sns-next:focus-visible {
+  background: var(--p5-gold);
+  color: #0d0d0d;
+  transform: skewX(-10deg) scale(1.06);
+}
+.sns-next-key {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--p5-red);
+  font-weight: 700;
+}
+.sns-next-count {
+  opacity: 0.6;
+  font-size: 12px;
+}
+
+/* fecha de calendario */
+.p5-date {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+  color: #fff;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  transform: rotate(-8deg);
+  text-shadow: 3px 3px 0 #0d0d0d, -2px -2px 0 #0d0d0d, 2px -2px 0 #0d0d0d, -2px 2px 0 #0d0d0d;
+}
+.p5-date-md {
+  font-size: 46px;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.p5-date-md em {
+  font-style: normal;
+  color: var(--p5-red);
+  margin: 0 2px;
+}
+.p5-date-day {
+  padding: 2px 8px;
+  background: #fff;
+  color: #0d0d0d;
+  text-shadow: none;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  transform: skewX(-12deg) translateY(-4px);
+}
+
+@media (max-width: 560px) {
+  .sns-screen { padding: 64px 10px 32px; }
+  .sns-avatar { width: 56px; height: 50px; }
+  .sns-bubble { font-size: 15.5px; max-width: 82%; }
+  .sns-bubble-in { padding: 10px 16px 12px 18px; }
+  .sns-msg.is-reply { padding-left: 8%; }
+  .p5-date-md { font-size: 34px; }
+}

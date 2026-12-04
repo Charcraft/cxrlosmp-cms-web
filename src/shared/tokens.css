@@ -1,0 +1,112 @@
+/* Tokens de diseño tomados de CXRLOSMP-LANDING (tailwind.config.mjs). */
+@font-face {
+  font-family: 'Pixelated MS Gothic';
+  src: url('/fonts/PressStart2P-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  src: url('/fonts/NotoSansJP-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  src: url('/fonts/NotoSansJP-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --p5-black: #0d0d0d;
+  --p5-dark: #121212;
+  --p5-card: #1e1e1e;
+  --p5-red: #d92323;
+  --p5-red-dark: #b71c1c;
+  --p5-red-dim: #732424;
+  --p5-gold: #f2e852;
+  --p5-gold-dark: #f5bd02;
+  --p5-grey: #7b7b7b;
+  --p5-grey-light: #a0a0a0;
+  --p5-white: #ffffff;
+  --p3-blue: #00b4ff;
+  --p3-pink: #ff6b9d;
+  --bg: #0a0a0f;
+  --bg-2: #12121a;
+  --card: #1a1a24;
+  --text: #ffffff;
+  --muted: #a0a0b0;
+  --line: #2a2a38;
+  --ok: #3ddc84;
+  --font-display: 'Pixelated MS Gothic', monospace;
+  --font-ui: 'Noto Sans JP', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--p5-red);
+  color: var(--p5-black);
+}
+
+:focus-visible {
+  outline: 3px solid var(--p5-gold);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--p5-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--p5-red-dim);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,167 @@
+/* Vista previa de la landing: mismos colores, fuente pixel y botones que CXRLOSMP-LANDING. */
+.lp {
+  background:
+    linear-gradient(180deg, rgba(10, 10, 15, 0.82), rgba(10, 10, 15, 0.96)),
+    url('/img/fondo1.webp') center top / cover;
+  color: var(--text);
+  min-height: 100%;
+  font-family: var(--font-ui);
+}
+.lp-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid rgba(217, 35, 35, 0.25);
+  background: rgba(10, 10, 15, 0.7);
+}
+.lp-brand {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--p5-gold);
+}
+.lp-brand b {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
+  background: var(--p5-black);
+  color: #fff;
+  border-radius: 6px;
+}
+.lp-nav nav {
+  display: flex;
+  gap: 18px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  text-transform: uppercase;
+  color: #ccc;
+}
+.lp-nav .is-active {
+  color: #fff;
+  border-bottom: 2px solid var(--p5-red);
+}
+.lp-hero {
+  padding: 72px 28px 56px;
+  text-align: center;
+}
+.lp-kicker {
+  font-family: var(--font-display);
+  font-size: 10px;
+  line-height: 1.8;
+  color: var(--p5-red);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.lp-hero h1 {
+  margin: 18px auto;
+  max-width: 900px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 4vw, 40px);
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: #e6e6e6;
+  text-shadow: 3px 3px 0 #000;
+}
+.lp-grad {
+  background: linear-gradient(90deg, #d92323 0%, #e94040 50%, #00b4ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lp-sub {
+  max-width: 620px;
+  margin: 0 auto 28px;
+  color: #d0d0d8;
+  font-size: 17px;
+}
+.lp-ctas {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.lp-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border: 2px solid currentColor;
+  border-left-width: 6px;
+  transition: background 0.25s, color 0.25s;
+}
+.lp-btn--red { color: var(--p5-red); }
+.lp-btn--blue { color: var(--p3-blue); }
+.lp-btn--red:hover { background: var(--p5-red); color: var(--p5-black); }
+.lp-btn--blue:hover { background: var(--p3-blue); color: var(--p5-black); }
+.lp-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 36px 28px;
+}
+.lp-h2 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--p5-gold);
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+.lp-h2::before {
+  content: '▶ ';
+  color: var(--p5-red);
+}
+.lp-text {
+  color: #d8d8e0;
+  max-width: 680px;
+}
+.lp-muted { color: var(--muted); }
+.lp-chips,
+.lp-card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.lp-chips li,
+.lp-card li {
+  padding: 4px 12px;
+  border: 1px solid var(--p5-red-dim);
+  background: rgba(217, 35, 35, 0.12);
+  font-size: 14px;
+}
+.lp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.lp-card {
+  padding: 18px;
+  background: rgba(26, 26, 36, 0.9);
+  border: 1px solid #2c2c3a;
+  border-top: 3px solid var(--p5-red);
+}
+.lp-card h3 {
+  margin: 8px 0 6px;
+  font-size: 18px;
+}
+.lp-card p {
+  margin: 0 0 12px;
+  color: #c8c8d0;
+  font-size: 14.5px;
+}
+.lp-chip {
+  font-family: var(--font-display);
+  font-size: 8px;
+  color: var(--p3-blue);
+  text-transform: uppercase;
+}
+.lp-figure img { max-width: 100%; border: 2px solid var(--p5-red-dim); }
+.lp-code { background: #111; padding: 16px; overflow-x: auto; font-family: var(--font-mono); }
+.lp-quote { border-left: 4px solid var(--p5-gold); color: #fff; font-size: 18px; }
