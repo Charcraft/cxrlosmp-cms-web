@@ -5,6 +5,7 @@
     url('/img/fondo1.webp') center top / cover;
   color: var(--text);
   min-height: 100%;
+  overflow-x: hidden;
   font-family: var(--font-ui);
 }
 .lp-nav {
@@ -165,3 +166,10 @@
 .lp-figure img { max-width: 100%; border: 2px solid var(--p5-red-dim); }
 .lp-code { background: #111; padding: 16px; overflow-x: auto; font-family: var(--font-mono); }
 .lp-quote { border-left: 4px solid var(--p5-gold); color: #fff; font-size: 18px; }
+
+@media (max-width: 600px) {
+  .lp-nav { flex-wrap: wrap; padding: 12px 14px; }
+  .lp-nav nav { gap: 12px; flex-wrap: wrap; }
+  .lp-hero { padding: 44px 14px 36px; }
+  .lp-hero h1 { font-size: 20px; overflow-wrap: anywhere; }
+}

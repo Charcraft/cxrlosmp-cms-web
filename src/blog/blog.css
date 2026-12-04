@@ -305,7 +305,8 @@
 .blog-foot a { color: var(--p3-blue); }
 
 @media (max-width: 860px) {
-  .blog-main { grid-template-columns: 1fr; }
+  .blog-main { grid-template-columns: minmax(0, 1fr); padding-left: 14px; padding-right: 14px; }
+  .blog-side .p5-date { margin-left: 8px; }
   .blog-side { position: static; padding-top: 0; }
   .blog-side-text { display: none; }
 }
