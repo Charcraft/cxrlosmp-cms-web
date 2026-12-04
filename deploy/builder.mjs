@@ -1,7 +1,7 @@
 // Pipeline estático: compila el sitio al arrancar y cada vez que la API avisa una publicación.
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
-import { rename, rm, symlink } from 'node:fs/promises';
+import { readdir, rename, rm, symlink } from 'node:fs/promises';
 
 const SITE = process.env.SITE_DIR || '/srv/site';
 const run = (cmd, args) =>
@@ -24,7 +24,9 @@ async function build() {
     await rm(`${SITE}/next`, { force: true });
     await symlink(slot, `${SITE}/next`);
     await rename(`${SITE}/next`, `${SITE}/current`);
-    if (last.slot) await rm(`${SITE}/${last.slot}`, { recursive: true, force: true });
+    for (const old of await readdir(SITE)) {
+      if (old.startsWith('build-') && old !== slot) await rm(`${SITE}/${old}`, { recursive: true, force: true });
+    }
     last = { ok: true, at: new Date().toISOString(), slot };
   } catch (err) {
     console.error('Compilación fallida; el sitio anterior sigue en línea:', err.message);
